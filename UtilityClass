@@ -1,0 +1,134 @@
+package JavaApplication19;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.Scanner;
+
+// Represents a patient bill
+class PatientBill {
+
+    int patientId;
+    String patientName;
+    double billAmount;
+
+    PatientBill(int id, String name, double amount) {
+        this.patientId = id;
+        this.patientName = name;
+        this.billAmount = amount;
+    }
+
+    @Override
+    public String toString() {
+        return "Patient ID: " + patientId
+                + ", Name: " + patientName
+                + ", Bill Amount: " + billAmount + " OMR";
+    }
+}
+
+public class UtilityClassDemo {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ArrayList<PatientBill> billList = new ArrayList<>();
+        int choice = 0;
+
+        do {
+            // Display menu
+            System.out.println("\n--- HOSPITAL BILLING MENU ---");
+            System.out.println("1. Add Patient Bill");
+            System.out.println("2. Display All Bills");
+            System.out.println("3. Remove Patient Bill");
+            System.out.println("4. Sort Bills by Amount");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+
+            // Validate input
+            if (!sc.hasNextInt()) {
+                System.out.println(" Please enter numbers only.");
+                sc.nextLine();
+                continue;
+            }
+
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    // Add a new patient bill
+                    System.out.print("Enter Patient ID: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Patient Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Bill Amount: ");
+                    double amount = sc.nextDouble();
+                    sc.nextLine();
+
+                    billList.add(new PatientBill(id, name, amount));
+                    System.out.println(" Patient bill added.");
+                    break;
+
+                case 2:
+                    // Display all bills
+                    if (billList.isEmpty()) {
+                        System.out.println("No bills available.");
+                    } else {
+                        for (PatientBill bill : billList) {
+                            System.out.println(bill);
+                        }
+                    }
+                    break;
+
+                case 3:
+                    // Remove a bill by patient ID
+                    System.out.print("Enter Patient ID to remove: ");
+                    int removeId = sc.nextInt();
+                    sc.nextLine();
+
+                    Iterator<PatientBill> it = billList.iterator();
+                    boolean found = false;
+
+                    while (it.hasNext()) {
+                        PatientBill bill = it.next();
+                        if (bill.patientId == removeId) {
+                            it.remove();
+                            found = true;
+                            System.out.println(" Patient bill removed.");
+                            break;
+                        }
+                    }
+
+                    if (!found) {
+                        System.out.println("Patient not found.");
+                    }
+                    break;
+
+                case 4:
+                    // Sort bills by amount (ascending)
+                    Collections.sort(billList, new Comparator<PatientBill>() {
+                        public int compare(PatientBill b1, PatientBill b2) {
+                            return Double.compare(b1.billAmount, b2.billAmount);
+                        }
+                    });
+                    System.out.println(" Bills sorted by amount.");
+                    break;
+
+                case 5:
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println(" Invalid choice!");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
